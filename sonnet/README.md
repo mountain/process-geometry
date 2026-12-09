@@ -80,9 +80,12 @@ deferred until its next oracle/evidence gate is affordable.
 | [`hidden-am-noether/`](hidden-am-noether/) | static branch closed negatively | a frozen observer in the same product-affine group cannot reveal a missing stabilizer dimension | [static-observer no-go](hidden-am-noether/03-static-observer-no-go-and-schedule-split.md); continuation moved to `moving-am-observer/` |
 | [`moving-am-observer/`](moving-am-observer/) | affine deterministic phase closed | bounded blind observer discovery, task-equivalent minimum slice, and dimensionful Bellman covariance on the declared family | [study ledger](moving-am-observer/README.md); stochastic continuation moved to its own Sonnet |
 | [`stochastic-feedback-trap-first-passage/`](stochastic-feedback-trap-first-passage/) | current calibration closed | exact Itô task quotient plus independent first-passage and reset-Bellman covariance across 242 monotone charts | [Phase-4 results](stochastic-feedback-trap-first-passage/09-phase4-reset-bellman-results.md); further work requires a new Sonnet or governed extraction proposal |
+| [`brownian-scale-fibre/`](brownian-scale-fibre/) | S0/S1 plus compact red team | exact line endpoint fibres now push to finite cycles through retained deck fibres; even cycles expose period two, while lazy compact laws have an exact uniform stationary fixed point distinct from line scale stability | [compact-space red team](brownian-scale-fibre/02-compact-space-redteam.md); next execute the separate sphere action/stabilizer gate before any continuum lowering |
 | [`pcr3bp-history-cost/`](pcr3bp-history-cost/) | Phases 0–1 complete; Phase 2 frozen | lifted topology and scale-jet reconstruction separate word, clock, deck, and hyperbolic costs; no Bellman/Huffman source is yet justified | [Phase-2 contract](pcr3bp-history-cost/02-return-partition-holonomy-contract.md); next run the frozen two-gate covariance and convergence gates |
 | [`am-conformal-chart-normal-forms/`](am-conformal-chart-normal-forms/) | T0/T1; Phase 1 mechanism calibrated | exact Riccati lift, Möbius covariance, scalar-gauge invariance, cubic no-go, and eight-axis Pareto accounting; no discovery or economy theorem | [Phase-1 results](am-conformal-chart-normal-forms/02-phase1-riccati-results.md); next freeze a blind low-height grammar and run bounded recovery |
 | [`effective-scale-carrier-ladder/`](effective-scale-carrier-ladder/) | T1 / NARROW | finite syntax decision eliminates a surreal runtime; symbolic height is a real C2 obstruction, but semantic evaluation and C3/C4 separation remain open | [results](effective-scale-carrier-ladder/01-results.md), [compiler](../workstreams/carrier_ladder/compiler/), and [commit--reveal audit](../workstreams/carrier_ladder/redteam/); next implement an effective normalized hyperiteration fragment, not a general surreal runtime |
+| [`am-power-weight-compiler/`](am-power-weight-compiler/) | T1 / EXPAND | 12/12 frozen public cases and nonce-protected held-out pass with exact replay; sparse distant readout shows a 2-weight versus 33-weight window advantage, but no general performance or surreal claim | [results](am-power-weight-compiler/01-results.md), [compiler](../workstreams/am_weight_compiler/), and [commit--reveal audit](../workstreams/am_weight_compiler/HELD_OUT_REVEAL.json); next freeze a separate AM goal front-end and transport corpus |
+| [`am-completion-cones/`](am-completion-cones/) | T1 / CHAMBERS | separates power degree, exponential character, and M-weight; proves finite observer slices, cofinal observer heights, bounded-shift continuity, and the bidirectional pointed-cone no-go; the exact two-ray calibration returns 7/4 and replays A/M and resonance transport | [initial theorems](am-completion-cones/01-initial-cone-theorems.md), [calibration](am-completion-cones/02-two-generator-calibration.md), and [disposition](am-completion-cones/03-disposition.md); next study gluing across cones sharing a face |
 | [`finite-le-semantic-evaluator/`](finite-le-semantic-evaluator/) | T1 / EXPAND in frozen fragment | exact real single-exponential rational-rate limits with derived charts, domain witnesses, residuals, and deterministic C2 replay; no raw advantage over the same-information SymPy baseline | [results](finite-le-semantic-evaluator/01-results.md) and [workstream](../workstreams/finite_le_semantics/); next freeze paired-source chart discovery/transport, not a general transseries or surreal runtime |
 | [`s6-complex-arithmetic-tower/`](s6-complex-arithmetic-tower/) | T0 initialization | auditable two-question research contract only; neither the manuscript nor an arithmetic interface is verified | [problem frontier](s6-complex-arithmetic-tower/00-problem-frontier.md); next archive/checksum the source and reproduce its matrix/topology certificate |
 | [`boltzmann-bbgky-h-theorem/`](boltzmann-bbgky-h-theorem/) | Phase 1I charted fibre-response calibration passed | 47 exact certificates through Phases 1C and 1E–1I; target Lyapunov decrease need not survive continued fibre response; contrast/odds expose a chart-relative dynamics/composition tradeoff; no continuum response theorem, fibre objectification, or generic entropy claim | [Phase 1I result](boltzmann-bbgky-h-theorem/18-phase1i-charted-fibre-calculus-results.md); next run the separate finite collision-covector and continuum fibre-response gates |
@@ -178,6 +181,28 @@ further classifies Phase 1I as exact one-step response reconstruction, without
 a correlation-fibre action, regular cocycle, future adequacy, or effective
 compression theorem.  The next work separates a finite collision-covector gate
 from a continuum Deng-calibrated fibre-response gate; neither has yet passed.
+
+## Research-local calibration — AMP closure and ensemble carrier gate
+
+[`amp-ensemble-carrier-gate/`](amp-ensemble-carrier-gate/) separates the
+finite M/P affine subsystem from the infinite A/M/P Lie closure.  It proves an
+exact logarithmic normal form, compiles homogeneous repeated ensembles without
+Cartesian state enumeration, and shows that Addition opens a completed scale
+tail outside the finite carrier.  The AMP line earns `EXPAND`; every frozen
+workload eliminates a surreal runtime, so the overall gate remains `NARROW`
+until an interacting residual yields a measured computation advantage.
+
+[`amp-polynomial-matrix-compiler/`](amp-polynomial-matrix-compiler/) performs
+that first interacting-residual gate on `x -> x^d+t`.  The AMP exponential-ray
+basis turns composition into an exact sparse nilpotent matrix and the
+long-horizon coordinate into a triangular linear solve.  It eliminates
+exponential symbolic support and supplies exact residual certificates, while a
+strong logarithmic recurrence prevents any claim of universal numerical
+speedup.  Its second phase separates an exact inverse-state AMP evaluator from
+the coefficient compiler: scalar numerical limits now use a constant-width
+process recurrence with an analytic tail bound, while sparse matrices remain
+offline coefficient/replay certificates.  The result is `EXPAND-NARROW` and
+remains Sonnet-local.
 
 ## Research-local calibration — the \(S^6\) complex structure claim
 
