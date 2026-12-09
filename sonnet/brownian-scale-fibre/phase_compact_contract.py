@@ -34,6 +34,61 @@ compact = _load(
 )
 
 
+COMPACT_DISCRETE_GRAMMAR = firewall.NativeGrammarProfile(
+    profile_id="brownian-compact-discrete-redteam",
+    family=firewall.NativeGrammarFamily.DECLARED,
+    required_generators=("A-step", "deck-quotient", "cycle-clock"),
+    generators=(
+        firewall.GeneratorWitness(
+            generator_id="A-step",
+            finite_action="append one of the nearest-neighbour increments -1 or +1",
+            infinitesimal_action="not applicable to this finite control",
+            carrier="integer-lattice histories",
+            domain="bounded histories of declared nearest-neighbour steps",
+            task_role="compute lifted endpoint counts",
+            residual="endpoint counts do not retain the full path",
+            certificate="compare lifted endpoint counts folded to a cycle",
+        ),
+        firewall.GeneratorWitness(
+            generator_id="deck-quotient",
+            finite_action="send x to x modulo q and record its integer lift",
+            infinitesimal_action="not applicable to this finite control",
+            carrier="integer endpoints and finite cycle fibres",
+            domain="integer modulus q >= 2",
+            task_role="compare lifted and direct cycle counts",
+            residual="the residue alone does not determine winding",
+            certificate="exact agreement with the direct cycle update",
+        ),
+        firewall.GeneratorWitness(
+            generator_id="cycle-clock",
+            finite_action="apply a declared rational stay probability and symmetric moves",
+            infinitesimal_action="no continuous clock is supplied",
+            carrier="rational probability laws on a finite cycle",
+            domain="finite modulus q >= 2 and rational stay probability in [0,1]",
+            task_role="classify period and verify the uniform fixed point",
+            residual="bounded mixing audit only; no continuum limit",
+            certificate="exact clock checks and one-step replay on the uniform law",
+        ),
+    ),
+    legal_compositions=(
+        "append lattice steps before folding to cycle fibres",
+        "compose updates with the same declared modulus and clock",
+    ),
+    relations=(
+        firewall.GeneratorRelationWitness(
+            relation_id="step-deck",
+            expression="(x + step) mod q = ((x mod q) + step) mod q",
+            closure_status=firewall.ClosureStatus.TASK_SCOPED,
+            residual="this equation alone does not retain the lift",
+            certificate="exact deck pushforward versus independent cycle counts",
+        ),
+    ),
+    closure_obligations=("retain lifts and report clock obstructions separately",),
+    domain_and_branches=("bounded integer histories and rational finite-cycle clocks",),
+    claim_boundary="declared discrete controls; no AMP, circle or sphere realization",
+)
+
+
 COMPACT_REDTEAM_CONTRACT = firewall.MethodContract(
     contract_id="brownian-compact-space-redteam-c0-s0",
     problem=(
@@ -57,6 +112,7 @@ COMPACT_REDTEAM_CONTRACT = firewall.MethodContract(
             accuracy="exact integer counts",
             claim_mode=firewall.ClaimMode.EXACT_FINITE,
             failure_semantics=("invalid-modulus", "history-mass-mismatch"),
+            required_generators=("A-step", "deck-quotient"),
         ),
         firewall.TaskContract(
             task_id="compact-stability-kind",
@@ -72,6 +128,7 @@ COMPACT_REDTEAM_CONTRACT = firewall.MethodContract(
                 "reducible-clock-obstruction",
                 "bounded-audit-not-a-limit-theorem",
             ),
+            required_generators=("cycle-clock",),
         ),
         firewall.TaskContract(
             task_id="sphere-claim-boundary",
@@ -113,6 +170,7 @@ COMPACT_REDTEAM_CONTRACT = firewall.MethodContract(
         "bounded cycle calibration plus circle/sphere semantic gates only; no "
         "continuum heat kernel, mixing theorem, or arithmetic universality claim"
     ),
+    native_grammar=COMPACT_DISCRETE_GRAMMAR,
     allowed_lowerings=(),
     baselines=(
         firewall.BaselineSpec(
@@ -201,6 +259,7 @@ def run_compact_gate() -> CompactGateResult:
         action="push exact integer endpoint counts through the deck quotient",
         input_semantics="finite integer lifts with exact history multiplicities",
         output_semantics="cycle counts plus every retained deck lift",
+        generator_ids=("A-step", "deck-quotient"),
         cost=firewall.CostLedger(
             evaluation_steps=line_distribution.support_size,
             live_state_units=modulus,
@@ -227,6 +286,7 @@ def run_compact_gate() -> CompactGateResult:
         action="classify the discrete clock before making a terminal mixing claim",
         input_semantics="cycle modulus and exact stay probability",
         output_semantics="typed period-two obstruction or an aperiodic clock witness",
+        generator_ids=("cycle-clock",),
         cost=firewall.CostLedger(discovery_steps=2, residual_units=1),
     )
     stationary_event = trace.record(
@@ -236,6 +296,7 @@ def run_compact_gate() -> CompactGateResult:
         action="apply one lazy cycle step to the exact uniform law",
         input_semantics="rational cycle law and declared lazy clock",
         output_semantics="exact stationary uniform law and bounded distance audit",
+        generator_ids=("cycle-clock",),
         cost=firewall.CostLedger(
             evaluation_steps=modulus * 3 * 9,
             live_state_units=modulus,

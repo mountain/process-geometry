@@ -182,6 +182,18 @@ def test_compact_gate_is_machine_auditable_and_lane_separated() -> None:
         "native-evaluation": 2,
     }
     assert len(report["native_claims"]) == 2
+    contract = module.COMPACT_REDTEAM_CONTRACT
+    assert contract.native_grammar.family is firewall.NativeGrammarFamily.DECLARED
+    events = {event.event_id: event for event in result.trace.events}
+    for claim in result.trace.claims:
+        task = contract.task(claim.task_id)
+        witnessed = {
+            generator
+            for event_id in claim.evidence_event_ids
+            for generator in events[event_id].generator_ids
+        }
+        assert witnessed == set(task.required_generators)
+    assert contract.task("sphere-claim-boundary").required_generators == ()
     assert report["summary"]["cost_scalarization"] == "not-authorized"
 
 
@@ -211,4 +223,5 @@ def test_classical_cycle_or_sphere_oracle_cannot_enter_native_discovery() -> Non
             action="supply a stationary law from a spectral oracle",
             input_semantics="undeveloped compact process",
             output_semantics="answer-shaped uniform law",
+            generator_ids=("cycle-clock",),
         )
