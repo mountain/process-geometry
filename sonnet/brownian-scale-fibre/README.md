@@ -22,8 +22,14 @@ Read in order:
 5. [`phase1_amp_contract.py`](phase1_amp_contract.py) and
    [`brownian_amp.py`](brownian_amp.py) — executable grammar audit and exact
    exponential-observer adapter;
-6. the two research tests in [`tests/research`](../../tests/research/) —
-   independent certificates and fail-closed method checks.
+6. the research tests in [`tests/research`](../../tests/research/) — independent
+   certificates and fail-closed method checks;
+7. [`02-compact-space-redteam.md`](02-compact-space-redteam.md) — exact cycle
+   quotient, circle cover semantics, period-two obstruction, and the frozen
+   sphere gate;
+8. [`phase_compact_contract.py`](phase_compact_contract.py) and
+   [`compact_space_redteam.py`](compact_space_redteam.py) — executable compact
+   checks.
 
 Current corrected boundary:
 
@@ -43,6 +49,15 @@ while the positive ensemble observer supports exact A/M and the integer
 replica slice of P.  Noninteger P generally leaves the finite atom family, and
 the observer still forgets paths.  S2 recurrence and S3 heat-kernel work remain
 paused until one of those residuals is resolved for a frozen task.
+
+### Separate compact-space red team
+
+The compact red team in #162 verifies integer-lattice endpoint pushforward
+to finite cycles through retained deck fibres. Non-lazy even cycles exhibit
+period two; lazy finite cycles have an exact uniform stationary law. Time
+stationarity on a compact carrier is not line scale-stability. The circle
+cover and sphere action/stabilizer conditions remain semantic gates, not
+a continuum or heat-kernel result.
 
 This task is the second independent representation family requested in
 [#140](https://github.com/mountain/process-geometry/issues/140).  Draft
